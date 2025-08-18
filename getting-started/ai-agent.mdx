@@ -1,0 +1,277 @@
+---
+title: "AI Agent Overview"
+description: "Learn how Runlet's AI agent transforms natural language into working n8n workflows"
+---
+
+## Meet Your AI Workflow Assistant
+
+Runlet's AI agent is your intelligent automation partner. Instead of manually configuring complex n8n workflows, simply describe what you want to accomplish in natural language, and the AI agent will handle the technical implementation.
+
+<CardGroup cols={2}>
+  <Card title="Natural Language Input" icon="message">
+    Describe workflows in plain English - no technical jargon required
+  </Card>
+  <Card title="Intelligent Analysis" icon="brain">
+    AI understands context, intent, and automation best practices
+  </Card>
+  <Card title="Complete Implementation" icon="gear">
+    Generates production-ready n8n workflows with error handling
+  </Card>
+  <Card title="Continuous Learning" icon="graduation-cap">
+    Learns from thousands of workflow patterns and community contributions
+  </Card>
+</CardGroup>
+
+## How It Works
+
+Simply describe your automation needs in natural language, and our AI agent handles the technical implementation. The process is designed to be intuitive and efficient, transforming your ideas into production-ready workflows.
+
+## AI Agent Capabilities
+
+### 🎯 Workflow Creation
+
+The AI agent excels at creating various types of workflows:
+
+<Tabs>
+  <Tab title="Data Processing">
+    **Example Prompts**: - "Process CSV files uploaded to Google Drive and save
+    results to Airtable" - "Sync customer data between Salesforce and HubSpot" -
+    "Extract data from emails and update spreadsheet" **Generated Features**: -
+    File parsing and validation - Data transformation logic - Error handling for
+    malformed data - Batch processing capabilities
+  </Tab>
+
+<Tab title="Communication">
+  **Example Prompts**: - "Send Slack notifications when website forms are
+  submitted" - "Create a Discord bot that responds to specific commands" - "Send
+  personalized emails to new customers" **Generated Features**: - Message
+  formatting and templates - Conditional logic for different scenarios - Rate
+  limiting and delivery management - Multi-channel communication flows
+</Tab>
+
+<Tab title="Business Automation">
+  **Example Prompts**: - "Automate invoice generation when Stripe payments are
+  received" - "Create approval workflows for expense reports" - "Generate weekly
+  sales reports and email to team" **Generated Features**: - Business logic
+  implementation - Approval and notification flows - Report generation and
+  formatting - Integration with business tools
+</Tab>
+
+  <Tab title="Social Media">
+    **Example Prompts**: - "Post to Twitter and LinkedIn when blog articles are
+    published" - "Monitor mentions and send alerts for negative sentiment" -
+    "Schedule social media posts from a content calendar" **Generated
+    Features**: - Multi-platform posting - Content scheduling and timing -
+    Sentiment analysis integration - Media handling and optimization
+  </Tab>
+</Tabs>
+
+### 🔧 Workflow Debugging
+
+The AI agent can also help fix and optimize existing workflows:
+
+<AccordionGroup>
+  <Accordion title="Error Diagnosis">
+    **What it can fix**:
+    - Execution errors and failures
+    - Data transformation issues
+    - Authentication and credential problems
+    - Performance bottlenecks
+    
+    **How to use**:
+    - Describe the error you're experiencing
+    - Share workflow execution logs
+    - Ask for specific optimization suggestions
+  </Accordion>
+
+<Accordion title="Performance Optimization">
+  **Optimization areas**: - Reduce execution time - Minimize API calls and rate
+  limiting - Improve error handling - Add monitoring and alerting **Example
+  prompts**: - "My workflow is running slowly, how can I optimize it?" - "How
+  can I handle rate limits better in this API integration?" - "Add better error
+  handling to my existing workflow"
+</Accordion>
+
+  <Accordion title="Feature Enhancement">
+    **Enhancement types**:
+    - Add new functionality to existing workflows
+    - Integrate additional services
+    - Improve user experience
+    - Add monitoring and reporting
+    
+    **Example prompts**:
+    - "Add email notifications to my data processing workflow"
+    - "Include error logging and monitoring"
+    - "Make this workflow handle multiple file formats"
+  </Accordion>
+</AccordionGroup>
+
+### 🧠 Smart Recommendations
+
+The AI agent provides intelligent suggestions based on:
+
+- **Best Practices**: Industry-standard automation patterns
+- **Security**: Secure credential handling and data protection
+- **Performance**: Optimal node configurations and data flow
+- **Reliability**: Error handling, retries, and monitoring
+- **Maintainability**: Clear documentation and modular design
+
+## Interacting with the AI Agent
+
+### Effective Communication Tips
+
+<CardGroup cols={2}>
+  <Card title="Be Specific" icon="target">
+    **Good**: "Send a Slack message to #alerts when Stripe payment fails"
+    **Avoid**: "Do something with payments"
+  </Card>
+  <Card title="Include Context" icon="info">
+    **Good**: "For my e-commerce store, notify customers when orders ship via
+    email" **Avoid**: "Send emails when things happen"
+  </Card>
+  <Card title="Mention Integrations" icon="link">
+    **Good**: "Connect Google Sheets to Airtable and sync data daily" **Avoid**:
+    "Sync some data somewhere"
+  </Card>
+  <Card title="Specify Triggers" icon="play">
+    **Good**: "When a new row is added to my spreadsheet..." **Avoid**:
+    "Sometimes do this thing..."
+  </Card>
+</CardGroup>
+
+### Example Conversations
+
+<Accordion title="Creating a Customer Onboarding Workflow">
+**You**: "I need to automate customer onboarding when someone signs up through Stripe. Send them a welcome email, add them to our CRM, and create a Slack notification for the sales team."
+
+**AI Agent**: "I'll create a comprehensive customer onboarding workflow for you. Let me break this down:
+
+1. **Trigger**: Stripe webhook for new customer subscriptions
+2. **Actions**:
+   - Send personalized welcome email
+   - Add customer to HubSpot CRM
+   - Post notification to Slack #sales channel
+
+Let me search for similar onboarding workflows... Found several relevant templates. I'll generate a workflow that includes:
+
+- Stripe webhook handling with signature verification
+- Email template with customer personalization
+- HubSpot contact creation with proper field mapping
+- Slack notification with customer details
+- Error handling for each step
+
+Would you like me to proceed with generating this workflow?"
+
+**You**: "Yes, that sounds perfect. Also add a task in our project management tool when VIP customers sign up."
+
+**AI Agent**: "Great addition! I'll include conditional logic to detect VIP customers (perhaps based on subscription tier or custom Stripe metadata) and create tasks in your project management system. Which PM tool do you use - Asana, Monday.com, Trello, or something else?"
+
+</Accordion>
+
+### Advanced Features
+
+<AccordionGroup>
+  <Accordion title="Multi-Step Workflows">
+    The AI can handle complex, multi-step automation scenarios:
+    
+    - **Sequential processing**: Step-by-step data transformation
+    - **Parallel execution**: Multiple actions triggered simultaneously
+    - **Conditional logic**: Different paths based on data or conditions
+    - **Loop handling**: Process arrays and bulk data operations
+  </Accordion>
+
+<Accordion title="Error Recovery">
+  Built-in error handling and recovery mechanisms: - **Retry logic**: Automatic
+  retries for transient failures - **Fallback actions**: Alternative paths when
+  primary actions fail - **Error notifications**: Alerts when manual
+  intervention is needed - **Graceful degradation**: Partial success handling
+</Accordion>
+
+  <Accordion title="Monitoring & Logging">
+    Comprehensive workflow monitoring:
+    
+    - **Execution tracking**: Monitor workflow runs and success rates
+    - **Performance metrics**: Identify bottlenecks and optimization opportunities
+    - **Error logging**: Detailed error information for debugging
+    - **Usage analytics**: Understand workflow patterns and usage
+  </Accordion>
+</AccordionGroup>
+
+## AI Agent Limitations
+
+While powerful, the AI agent has some current limitations:
+
+<Warning>
+  **Current Limitations**: - Cannot access external systems directly (works
+  through n8n) - Requires clear, specific instructions for best results - May
+  need clarification for very complex or unusual requirements - Limited to
+  n8n-supported integrations and capabilities
+</Warning>
+
+<Info>
+  **Working Around Limitations**: - Break complex workflows into smaller,
+  manageable pieces - Provide detailed context and requirements - Test generated
+  workflows thoroughly before production use - Ask for clarification when AI
+  responses seem unclear
+</Info>
+
+## Best Practices
+
+### Getting the Best Results
+
+<Steps>
+  <Step title="Start Simple">
+    Begin with straightforward workflows and gradually add complexity
+  </Step>
+
+<Step title="Provide Context">
+  Include relevant business context, user requirements, and technical
+  constraints
+</Step>
+
+<Step title="Iterate and Refine">
+  Work with the AI to refine and improve generated workflows
+</Step>
+
+<Step title="Test Thoroughly">
+  Always test generated workflows in a safe environment before production
+</Step>
+
+  <Step title="Document Changes">
+    Keep track of customizations and modifications for future reference
+  </Step>
+</Steps>
+
+### Security Considerations
+
+- **Credential Management**: Never share actual API keys or passwords with the AI
+- **Data Privacy**: Be mindful of sensitive data in workflow descriptions
+- **Access Control**: Ensure generated workflows follow your security policies
+- **Audit Trail**: Keep records of AI-generated workflows for compliance
+
+## Next Steps
+
+Ready to start working with the AI agent?
+
+<CardGroup cols={2}>
+  <Card title="Try the AI Agent" icon="robot" href="/guides/using-ai-agent">
+    Detailed guide on using the AI agent effectively
+  </Card>
+  <Card
+    title="Workflow Examples"
+    icon="template"
+    href="/guides/creating-workflows"
+  >
+    Common workflow patterns and examples
+  </Card>
+  <Card title="Connect n8n" icon="link" href="/integrations/n8n-setup">
+    Set up your n8n integration to deploy AI-generated workflows
+  </Card>
+  <Card
+    title="Browse Templates"
+    icon="library"
+    href="/getting-started/community-workflows"
+  >
+    Explore pre-built workflows from the community
+  </Card>
+</CardGroup>

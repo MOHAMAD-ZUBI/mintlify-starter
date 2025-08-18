@@ -1,0 +1,216 @@
+---
+title: "Quick Start Guide"
+description: "Get up and running with Runlet in under 10 minutes"
+---
+
+## Prerequisites
+
+Before you begin, make sure you have:
+
+<CardGroup cols={2}>
+  <Card title="n8n Instance" icon="server">
+    A running n8n instance (cloud or self-hosted) with API access enabled
+  </Card>
+  <Card title="Supabase Account" icon="database">
+    A Supabase account for automated database setup (optional but recommended)
+  </Card>
+</CardGroup>
+
+<Note>
+  Don't have n8n yet? Check out the [official n8n
+  documentation](https://docs.n8n.io/hosting/) for installation options.
+</Note>
+
+## Step 1: Create Your Runlet Account
+
+<Steps>
+  <Step title="Sign Up">
+    Visit [runlet.ai](https://runlet.ai) and create your account using your
+    email address.
+  </Step>
+
+<Step title="Create Workspace">
+  After signing up, you'll be prompted to create your first workspace. Choose a
+  descriptive name for your team or project.
+</Step>
+
+  <Step title="Verify Email">
+    Check your email for a verification link and click it to activate your
+    account.
+  </Step>
+</Steps>
+
+## Step 2: Connect Your n8n Instance
+
+<Warning>
+  Make sure your n8n instance is accessible from the internet and has API access
+  enabled.
+</Warning>
+
+<Steps>
+  <Step title="Navigate to Integrations">
+    In your Runlet dashboard, go to **Settings** → **Integrations** → **n8n
+    Integration**.
+  </Step>
+
+<Step title="Enter n8n Details">
+  Provide your n8n connection details: ```bash # n8n Instance URL (without
+  trailing slash) https://your-n8n-instance.com # API Key (generate in n8n
+  Settings → API) n8n_api_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx # Username (your n8n
+  login email) your-email@domain.com ```
+</Step>
+
+<Step title="Test Connection">
+  Click **Test Connection** to verify Runlet can communicate with your n8n
+  instance. ✅ **Success**: You'll see a green checkmark and connection details
+  ❌ **Failed**: Check your credentials and ensure n8n is accessible
+</Step>
+
+  <Step title="Save Configuration">
+    Once the test passes, click **Save Integration** to store your n8n
+    connection.
+  </Step>
+</Steps>
+
+<Accordion title="Troubleshooting n8n Connection">
+  **Common issues and solutions:** - **Connection timeout**: Ensure your n8n
+  instance is publicly accessible - **Invalid API key**: Generate a new API key
+  in n8n Settings → API - **Authentication failed**: Double-check your username
+  and password - **CORS errors**: Add your Runlet domain to n8n's CORS settings
+  For detailed troubleshooting, see our [n8n Authentication
+  Guide](/integrations/n8n-authentication).
+</Accordion>
+
+## Step 3: Connect Supabase (Optional)
+
+Supabase enables automated database setup for workflows that need data storage. Connecting is simple and secure using OAuth.
+
+<Steps>
+  <Step title="Access Integration Button">
+    In your Runlet chat interface, look for the integrations button (next to the
+    send button).
+  </Step>
+
+  <Step title="Connect Supabase">
+    1. Click the integrations button 2. Click **"Connect Supabase"** 3. You'll
+    be redirected to Supabase's authorization page 4. Sign in to your Supabase
+    account if needed 5. Click **"Authorize runlet.ai"** to grant access
+  </Step>
+
+  <Step title="Integration Complete">
+    You'll be redirected back to Runlet and the integration will be active.
+    Runlet can now automatically create database resources when your workflows
+    need them.
+  </Step>
+</Steps>
+
+<Note>
+  No manual database setup required! Runlet automatically creates tables,
+  functions, and indexes when your workflows need them.
+</Note>
+
+For detailed information about what Supabase integration provides, see our [Supabase Setup Guide](/integrations/supabase-setup).
+
+## Step 4: Create Your First Workflow
+
+Now let's create your first AI-powered workflow!
+
+<Steps>
+  <Step title="Open Chat Interface">
+    Click the **Chat** button in your Runlet dashboard to open the AI agent
+    interface.
+  </Step>
+
+<Step title="Describe Your Workflow">
+  Start with a simple automation. Here are some example prompts:
+  <CodeGroup>
+    ```text Basic Notification "Send me a Slack message every morning at 9 AM
+    with today's weather" ``` ```text Data Processing "When a new row is added
+    to my Google Sheet, send the data to a webhook" ``` ```text E-commerce
+    Automation "Send a welcome email when a new customer signs up in Stripe" ```
+  </CodeGroup>
+</Step>
+
+<Step title="AI Analysis">
+  The AI agent will: - Analyze your requirements - Search for similar workflow
+  templates - Plan the workflow structure - Ask for clarification if needed
+</Step>
+
+<Step title="Review Generated Workflow">
+  The AI will present the generated workflow with: - Visual workflow diagram -
+  Required integrations and credentials - Setup instructions - Testing
+  recommendations
+</Step>
+
+  <Step title="Deploy & Test">
+    If you're happy with the workflow: 1. Click **Deploy to n8n** 2. Follow any
+    credential setup instructions 3. Test the workflow execution 4. Activate for
+    production use
+  </Step>
+</Steps>
+
+## Step 5: Explore Community Workflows
+
+Browse pre-built workflows created by the community:
+
+<Steps>
+  <Step title="Browse Templates">
+    Visit the **Community Workflows** section to explore templates by category:
+    - Business Process Automation - Data Processing & Analysis - Communication &
+    Messaging - E-commerce & Retail - Marketing & Advertising
+  </Step>
+
+<Step title="Filter & Search">
+  Use filters to find workflows that match your needs: - **Integration**: Filter
+  by specific services (Slack, Google Sheets, etc.) - **Complexity**: Choose
+  from Simple, Medium, or Advanced - **Category**: Browse by business function -
+  **Search**: Use natural language to find relevant workflows
+</Step>
+
+  <Step title="Import & Customize">
+    Found a workflow you like? 1. Click **Use This Workflow** 2. Customize it
+    for your specific needs 3. Deploy to your n8n instance 4. Test and activate
+  </Step>
+</Steps>
+
+## Next Steps
+
+Congratulations! You've successfully set up Runlet and created your first workflow. Here's what to explore next:
+
+<CardGroup cols={2}>
+  <Card title="Advanced AI Features" icon="robot" href="/guides/using-ai-agent">
+    Learn advanced techniques for working with the AI agent
+  </Card>
+  <Card
+    title="Workflow Best Practices"
+    icon="star"
+    href="/guides/creating-workflows"
+  >
+    Tips and tricks for building robust, maintainable workflows
+  </Card>
+  <Card
+    title="Team Collaboration"
+    icon="users"
+    href="/guides/workspace-management"
+  >
+    Invite team members and manage permissions
+  </Card>
+  <Card title="Integration Guides" icon="puzzle" href="/integrations/overview">
+    Deep dive into specific service integrations
+  </Card>
+</CardGroup>
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card
+    title="Join Discord Community"
+    icon="discord"
+    href="https://discord.gg/YcdHU6CtNW"
+  >
+    Get help from other Runlet users and our team
+  </Card>
+  <Card title="Contact Support" icon="envelope" href="mailto:support@runlet.ai">
+    Reach out directly for technical assistance
+  </Card>
+</CardGroup>

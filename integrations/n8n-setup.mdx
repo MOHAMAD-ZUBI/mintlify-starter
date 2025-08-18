@@ -1,0 +1,384 @@
+---
+title: "n8n Integration Setup"
+description: "Complete guide to connecting your n8n instance with Runlet"
+---
+
+## Overview
+
+Runlet integrates directly with your n8n instance to deploy, manage, and monitor workflows. This guide covers everything you need to know about setting up and maintaining this connection.
+
+<Info>
+  Runlet works with both **n8n Cloud** and **self-hosted n8n instances**. The
+  setup process is identical for both.
+</Info>
+
+## Prerequisites
+
+Before connecting n8n to Runlet, ensure you have:
+
+<CardGroup cols={2}>
+  <Card title="n8n Instance" icon="server">
+    A running n8n instance with admin access
+  </Card>
+  <Card title="API Access" icon="key">
+    API access enabled in your n8n instance
+  </Card>
+  <Card title="Network Access" icon="globe">
+    Your n8n instance must be accessible from the internet
+  </Card>
+  <Card title="Valid Credentials" icon="user">
+    Admin username and password for your n8n instance
+  </Card>
+</CardGroup>
+
+## Step 1: Enable n8n API Access
+
+First, you need to enable API access in your n8n instance:
+
+<Tabs>
+  <Tab title="n8n Cloud">
+    For n8n Cloud instances, API access is enabled by default. You just need to
+    generate an API key: 1. Log into your n8n Cloud dashboard 2. Go to
+    **Settings** → **API** 3. Click **Create API Key** 4. Copy the generated API
+    key (you'll need this for Runlet)
+    <Warning>Save your API key securely - n8n will only show it once!</Warning>
+  </Tab>
+
+  <Tab title="Self-hosted n8n">
+    For self-hosted instances, you may need to enable API access: **Via
+    Environment Variables:** ```bash # Enable API access N8N_API_ENABLED=true #
+    Set API endpoint (optional, defaults to /api) N8N_API_ENDPOINT=/api # Enable
+    CORS for Runlet domain
+    N8N_CORS_ORIGIN=https://runlet.ai,https://app.runlet.ai ``` **Via Docker
+    Compose:** ```yaml version: '3.8' services: n8n: image: n8nio/n8n
+    environment: - N8N_API_ENABLED=true -
+    N8N_CORS_ORIGIN=https://runlet.ai,https://app.runlet.ai ports: - "5678:5678"
+    ``` After enabling API access: 1. Restart your n8n instance 2. Log into the
+    n8n interface 3. Go to **Settings** → **API** 4. Generate an API key
+  </Tab>
+</Tabs>
+
+## Step 2: Configure Network Access
+
+Ensure your n8n instance is accessible from Runlet:
+
+<AccordionGroup>
+  <Accordion title="n8n Cloud">
+    n8n Cloud instances are accessible by default. No additional configuration needed.
+  </Accordion>
+
+<Accordion title="Self-hosted with Public Domain">
+  If your n8n instance has a public domain (e.g.,
+  `https://n8n.yourcompany.com`): 1. Ensure SSL/TLS is properly configured 2.
+  Verify the domain resolves correctly 3. Test API access: `curl
+  https://n8n.yourcompany.com/api/v1/workflows`
+</Accordion>
+
+  <Accordion title="Self-hosted with Reverse Proxy">
+    If using a reverse proxy (nginx, Apache, Cloudflare):
+    
+    **Nginx Configuration:**
+    ```nginx
+    server {
+        listen 443 ssl;
+        server_name n8n.yourcompany.com;
+        
+        location /api {
+            proxy_pass http://localhost:5678/api;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+        
+        # Add CORS headers for Runlet
+        add_header Access-Control-Allow-Origin "https://runlet.ai";
+        add_header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS";
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type";
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Localhost/Private Network">
+    <Warning>
+      Runlet cannot directly access localhost or private network instances. You'll need to expose your instance publicly.
+    </Warning>
+    
+    **Options for exposing localhost:**
+    
+    1. **ngrok (Quick Testing)**:
+       ```bash
+       # Install ngrok
+       npm install -g ngrok
+       
+       # Expose n8n port
+       ngrok http 5678
+       
+       # Use the provided HTTPS URL in Runlet
+       ```
+    
+    2. **Cloudflare Tunnel (Production)**:
+       ```bash
+       # Install cloudflared
+       # Create tunnel
+       cloudflared tunnel create n8n-tunnel
+       
+       # Configure tunnel
+       cloudflared tunnel route dns n8n-tunnel n8n.yourcompany.com
+       
+       # Run tunnel
+       cloudflared tunnel run n8n-tunnel
+       ```
+    
+    3. **VPS/Cloud Hosting** (Recommended):
+       Deploy your n8n instance to a cloud provider like DigitalOcean, AWS, or Google Cloud.
+  </Accordion>
+</AccordionGroup>
+
+## Step 3: Connect n8n to Runlet
+
+Now you're ready to connect n8n to your Runlet workspace:
+
+<Steps>
+  <Step title="Access Integration Settings">
+    1. Log into your Runlet dashboard
+    2. Navigate to **Settings** → **Integrations**
+    3. Click **Connect** next to the n8n integration
+  </Step>
+  
+  <Step title="Enter Connection Details">
+    Fill in your n8n connection information:
+    
+    ```json
+    {
+      "instanceUrl": "https://your-n8n-instance.com",
+      "apiKey": "n8n_api_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "username": "your-email@domain.com"
+    }
+    ```
+    
+    <Note>
+      **Instance URL**: Your complete n8n URL without trailing slash  
+      **API Key**: The API key you generated in Step 1  
+      **Username**: Your n8n login email address
+    </Note>
+  </Step>
+  
+  <Step title="Test Connection">
+    Click **Test Connection** to verify the setup:
+    
+    ✅ **Success Indicators**:
+    - Green checkmark appears
+    - Connection status shows "Active"
+    - n8n instance details are displayed
+    
+    ❌ **Common Issues**:
+    - **Connection timeout**: Check network access and firewall settings
+    - **401 Unauthorized**: Verify API key and username
+    - **404 Not Found**: Ensure API is enabled and URL is correct
+    - **CORS Error**: Add Runlet domains to CORS settings
+  </Step>
+  
+  <Step title="Save Integration">
+    Once the test passes, click **Save Integration** to store your configuration.
+  </Step>
+</Steps>
+
+## Step 4: Verify Integration
+
+Let's make sure everything is working correctly:
+
+<Steps>
+  <Step title="Check Workflow Sync">
+    1. Go to your Runlet **Workflows** page 2. You should see any existing
+    workflows from your n8n instance 3. Workflow status should show as "Synced"
+  </Step>
+
+  <Step title="Test Workflow Deployment">
+    1. Create a simple test workflow using the AI agent 2. Deploy it to your n8n
+    instance 3. Verify it appears in your n8n workflows list 4. Test execution
+    from both Runlet and n8n
+  </Step>
+
+  <Step title="Monitor Connection Status">
+    The integration status is displayed in several places: - **Settings →
+    Integrations**: Overall connection health - **Workflows page**: Individual
+    workflow sync status - **Dashboard**: Integration status indicator
+  </Step>
+</Steps>
+
+## Advanced Configuration
+
+### Custom n8n Configuration
+
+For advanced setups, you may need additional configuration:
+
+<CodeGroup>
+```bash Environment Variables
+# Custom API endpoint
+N8N_API_ENDPOINT=/custom-api
+
+# Enable webhook testing
+
+N8N_WEBHOOK_TEST_ENABLED=true
+
+# Custom webhook URL
+
+N8N_WEBHOOK_URL=https://your-domain.com/webhook
+
+# Database configuration for workflow storage
+
+DB_TYPE=postgresdb
+DB_POSTGRESDB_HOST=localhost
+DB_POSTGRESDB_PORT=5432
+DB_POSTGRESDB_DATABASE=n8n
+DB_POSTGRESDB_USER=n8n
+DB_POSTGRESDB_PASSWORD=your-password
+
+````
+
+```yaml Docker Compose
+version: '3.8'
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_API_ENABLED=true
+      - N8N_CORS_ORIGIN=https://runlet.ai,https://app.runlet.ai
+      - N8N_WEBHOOK_URL=https://your-n8n-domain.com
+      - WEBHOOK_URL=https://your-n8n-domain.com
+      - GENERIC_TIMEZONE=America/New_York
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=n8n
+      - POSTGRES_USER=n8n
+      - POSTGRES_PASSWORD=your-password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  n8n_data:
+  postgres_data:
+````
+
+</CodeGroup>
+
+### Security Considerations
+
+<AccordionGroup>
+  <Accordion title="API Key Security">
+    - Store API keys securely and rotate them regularly
+    - Use environment variables, never hardcode keys
+    - Monitor API key usage in n8n logs
+    - Revoke unused or compromised keys immediately
+  </Accordion>
+
+<Accordion title="Network Security">
+  - Use HTTPS/TLS for all connections - Implement proper firewall rules -
+  Consider IP whitelisting for additional security - Use VPN or private networks
+  when possible
+</Accordion>
+
+  <Accordion title="Access Control">
+    - Create dedicated service accounts for Runlet integration
+    - Use least-privilege principles for API access
+    - Regularly audit user permissions and access logs
+    - Enable two-factor authentication where supported
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+### Common Connection Issues
+
+<AccordionGroup>
+  <Accordion title="Connection Timeout">
+    **Symptoms**: Runlet can't reach your n8n instance
+    
+    **Solutions**:
+    - Verify your n8n instance is running and accessible
+    - Check firewall settings and port accessibility
+    - Test connectivity: `curl -I https://your-n8n-instance.com`
+    - Ensure no proxy or VPN is blocking the connection
+  </Accordion>
+
+<Accordion title="Authentication Failed">
+  **Symptoms**: 401 Unauthorized errors **Solutions**: - Verify API key is
+  correct and not expired - Check username matches your n8n login email - Ensure
+  API access is enabled in n8n settings - Try generating a new API key
+</Accordion>
+
+<Accordion title="CORS Errors">
+  **Symptoms**: Browser console shows CORS policy errors **Solutions**: - Add
+  Runlet domains to n8n CORS settings: ```bash
+  N8N_CORS_ORIGIN=https://runlet.ai,https://app.runlet.ai ``` - Restart n8n
+  after changing CORS settings - For reverse proxies, add CORS headers to proxy
+  configuration
+</Accordion>
+
+  <Accordion title="Workflow Sync Issues">
+    **Symptoms**: Workflows not appearing or out of sync
+    
+    **Solutions**:
+    - Check n8n instance has sufficient resources
+    - Verify database connectivity for n8n
+    - Force refresh integration in Runlet settings
+    - Check n8n logs for any error messages
+  </Accordion>
+</AccordionGroup>
+
+### Getting Help
+
+If you're still experiencing issues:
+
+<CardGroup cols={2}>
+  <Card title="Check n8n Documentation" icon="book" href="https://docs.n8n.io">
+    Official n8n documentation and troubleshooting guides
+  </Card>
+  <Card
+    title="Join Our Discord"
+    icon="discord"
+    href="https://discord.gg/YcdHU6CtNW"
+  >
+    Get help from the Runlet community
+  </Card>
+  <Card title="Contact Support" icon="envelope" href="mailto:support@runlet.ai">
+    Reach out to our technical support team
+  </Card>
+  <Card
+    title="Check System Status"
+    icon="activity"
+    href="https://status.runlet.ai"
+  >
+    Verify Runlet service status and uptime
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+Once your n8n integration is working:
+
+<CardGroup cols={2}>
+  <Card
+    title="Set Up Supabase"
+    icon="database"
+    href="/integrations/supabase-setup"
+  >
+    Enable intelligent workflow search with vector embeddings
+  </Card>
+  <Card
+    title="Create Your First Workflow"
+    icon="robot"
+    href="/guides/using-ai-agent"
+  >
+    Learn how to use the AI agent to build workflows
+  </Card>
+</CardGroup>
